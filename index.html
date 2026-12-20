@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Dear Hukumat</title>
+<meta name="claude:search" content="A phone-on-handlebar road quality app for Pakistan. It uses the accelerometer and GPS to count potholes and jolts during a bike ride, bills each one in rupees like a traffic challan, and prepares a report to email to the authorities. Similar to the Dear Gormint app from India.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f2c230"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;800&family=Source+Sans+3:wght@400;600&display=swap">
+<style>
+:root{--bg:#e8eaea;--card:#fff;--ink:#1b1d1f;--mute:#5d6469;--line:#c9cdcf;--y:#f2c230;--yink:#1b1d1f;--red:#c0392b;--grn:#1f7a4d;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#15171a;--card:#202326;--ink:#eceee9;--mute:#9aa1a6;--line:#363a3e;--red:#ef6a5b;--grn:#4cc58a;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#15171a;--card:#202326;--ink:#eceee9;--mute:#9aa1a6;--line:#363a3e;--red:#ef6a5b;--grn:#4cc58a;color-scheme:dark}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Source Sans 3",system-ui,sans-serif}
+main{max-width:520px;margin:0 auto;padding:16px 16px 40px}
+h1,h2,.num{font-family:"Barlow Condensed","Arial Narrow",sans-serif;letter-spacing:.01em;margin:0}
+header{display:flex;align-items:center;gap:12px;padding:8px 0 14px}
+.logo{width:44px;height:44px;border-radius:50%;background:var(--y);display:grid;place-items:center;font:800 22px "Barlow Condensed",sans-serif;color:var(--yink)}
+h1{font-size:30px;font-weight:800;line-height:1}
+.sub{color:var(--mute);font-size:14px}
+nav{display:flex;gap:6px;border-bottom:2px dashed var(--line);margin-bottom:16px}
+nav button{flex:1;background:none;border:0;border-bottom:4px solid transparent;padding:10px 4px;font:600 17px "Barlow Condensed",sans-serif;color:var(--mute);cursor:pointer}
+nav button[aria-selected=true]{color:var(--ink);border-color:var(--y)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;margin-bottom:14px}
+.big{display:grid;grid-template-columns:1fr 1fr;gap:12px;text-align:center}
+.big .num{font-size:64px;font-weight:800;line-height:1}
+.big .lbl{color:var(--mute);font-size:14px}
+.row{display:flex;justify-content:space-between;gap:8px;padding:6px 0;border-top:1px solid var(--line)}
+button.main{width:100%;min-height:56px;border:0;border-radius:10px;font:800 24px "Barlow Condensed",sans-serif;background:var(--y);color:var(--yink);cursor:pointer}
+button.main.stop{background:var(--red);color:#fff}
+button.sec{min-height:44px;padding:0 14px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;font:600 15px "Source Sans 3",sans-serif;cursor:pointer}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--y);outline-offset:2px}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.status{font-size:14px;color:var(--mute);margin:10px 0 0}
+.flash{animation:fl .5s}@keyframes fl{from{background:var(--y)}to{background:var(--card)}}
+@media (prefers-reduced-motion:reduce){.flash{animation:none}}
+label{display:block;font-weight:600;margin:12px 0 4px}
+input[type=text],input[type=number],input[type=email]{width:100%;min-height:44px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:inherit}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.challan{background:var(--card);border:2px dashed var(--ink);border-radius:6px;padding:16px;position:relative;margin-bottom:14px}
+.challan h2{font-size:26px;font-weight:800}
+.stamp{position:absolute;right:12px;top:12px;border:3px solid var(--red);color:var(--red);font:800 20px "Barlow Condensed",sans-serif;padding:0 8px;transform:rotate(8deg);border-radius:4px}
+.total{font:800 48px "Barlow Condensed",sans-serif;color:var(--red)}
+.sev{display:inline-block;min-width:68px;text-align:center;border-radius:4px;padding:0 6px;font-weight:600;font-size:13px;color:#fff}
+.s1{background:#7a8a2e}.s2{background:#c77a14}.s3{background:#b3261e}
+.hid{display:none}
+.scroll{overflow-x:auto}
+pre{white-space:pre-wrap;word-break:break-word;font:13px/1.45 ui-monospace,monospace;margin:0}
+.note{font-size:13px;color:var(--mute)}
+@media print{nav,.btns,header,#tabs-other,button{display:none!important}body{background:#fff;color:#000}.challan{border-color:#000}}
+</style>
+</head>
+<body>
+<main>
+<header><div class="logo" aria-hidden="true">DH</div><div><h1>Dear Hukumat</h1><div class="sub">Every pothole, billed. Phone on the handlebar.</div></div></header>
+<nav role="tablist" id="nav">
+<button role="tab" data-t="ride" aria-selected="true">Ride</button>
+<button role="tab" data-t="hist" aria-selected="false">Past rides</button>
+<button role="tab" data-t="set" aria-selected="false">Settings</button>
+</nav>
+
+<section id="ride">
+<div class="card" id="live">
+<div class="big"><div><div class="num" id="jc">0</div><div class="lbl">jolts</div></div><div><div class="num" id="bill">Rs 0</div><div class="lbl">bill so far</div></div></div>
+<div class="row" style="margin-top:14px"><span>Distance</span><b id="dist">0.0 km</b></div>
+<div class="row"><span>Speed</span><b id="spd">0 km/h</b></div>
+<div class="row"><span>Time</span><b id="tm">00:00</b></div>
+<p class="status" id="stat">Mount the phone on the handlebar, screen up, then press Start ride.</p>
+</div>
+<button class="main" id="go">Start ride</button>
+<div class="btns"><button class="sec" id="sim">Add test jolt</button></div>
+<p class="note">Keep this page open and the screen on during the ride. Jolts only count above the minimum speed set in Settings, so picking up the phone will not add to the bill.</p>
+<div id="result"></div>
+</section>
+
+<section id="hist" class="hid"><div id="histList"></div></section>
+
+<section id="set" class="hid">
+<div class="card">
+<label for="name">Your name (printed on the report)</label>
+<input type="text" id="name" autocomplete="name">
+<label for="to">Send reports to (emails, comma separated)</label>
+<input type="text" id="to" placeholder="e.g. your city or district office email">
+<p class="note">Add the official complaint email of your city or province yourself. The app does not guess addresses.</p>
+<label>Bill per jolt (Rs)</label>
+<div class="grid3">
+<div><label for="r1" style="margin-top:0">Minor</label><input type="number" id="r1" min="0"></div>
+<div><label for="r2" style="margin-top:0">Medium</label><input type="number" id="r2" min="0"></div>
+<div><label for="r3" style="margin-top:0">Severe</label><input type="number" id="r3" min="0"></div>
+</div>
+<label for="sens">Sensitivity: <span id="sensv"></span></label>
+<input type="range" id="sens" min="1" max="10" step="1" style="width:100%">
+<p class="note">Higher means smaller bumps are counted. If speed breakers are being billed, lower it.</p>
+<label for="minspd">Minimum speed to count jolts (km/h)</label>
+<input type="number" id="minspd" min="0" max="40">
+<div class="btns"><button class="sec" id="clear">Delete all saved rides</button></div>
+<p class="note">No account and no server. Everything stays on this phone. Reports leave only when you tap Email, Share or Copy.</p>
+</div>
+</section>
+</main>
+
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+var DEF={name:"",to:"",r1:50,r2:150,r3:500,sens:5,minspd:8};
+var S=Object.assign({},DEF),H=[];
+function load(){try{var s=localStorage.getItem("dh-set");if(s)S=Object.assign({},DEF,JSON.parse(s));var h=localStorage.getItem("dh-hist");if(h)H=JSON.parse(h)||[]}catch(e){}}
+function save(){try{localStorage.setItem("dh-set",JSON.stringify(S));localStorage.setItem("dh-hist",JSON.stringify(H))}catch(e){}}
+function esc(t){return String(t).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function rs(n){return "Rs "+Math.round(n).toLocaleString("en-PK")}
+var SEV=[null,"Minor","Medium","Severe"];
+function thr(){var k=(11-S.sens)/5;return [0,3.2*k,6*k,10*k]}
+function price(l){return S["r"+l]}
+
+/* tabs */
+function tab(t){["ride","hist","set"].forEach(function(x){$(x).classList.toggle("hid",x!==t)});
+document.querySelectorAll("#nav button").forEach(function(b){b.setAttribute("aria-selected",b.dataset.t===t)});
+if(t==="hist")renderHist();}
+$("nav").addEventListener("click",function(e){if(e.target.dataset.t)tab(e.target.dataset.t)});
+
+/* settings */
+function fillSet(){$("name").value=S.name;$("to").value=S.to;$("r1").value=S.r1;$("r2").value=S.r2;$("r3").value=S.r3;$("sens").value=S.sens;$("sensv").textContent=S.sens+"/10";$("minspd").value=S.minspd}
+["name","to","r1","r2","r3","sens","minspd"].forEach(function(id){$(id).addEventListener("input",function(){
+var v=$(id).value;S[id]=(id==="name"||id==="to")?v:Number(v);if(id==="sens")$("sensv").textContent=v+"/10";save()})});
+$("clear").addEventListener("click",function(){if($("clear").dataset.arm){H=[];save();renderHist();$("clear").textContent="Delete all saved rides";delete $("clear").dataset.arm}else{$("clear").dataset.arm=1;$("clear").textContent="Tap again to confirm delete"}});
+
+/* ride state */
+var R=null,wl=null,g={x:0,y:0,z:0,n:0},lastJ=0,speedMs=null,watchId=null,timer=null,lastPos=null;
+function setStat(t){$("stat").textContent=t}
+function tick(){if(!R)return;var s=Math.floor((Date.now()-R.start)/1000);$("tm").textContent=("0"+Math.floor(s/60)).slice(-2)+":"+("0"+s%60).slice(-2)}
+function paint(){var tot=R.jolts.reduce(function(a,j){return a+price(j.lvl)},0);$("jc").textContent=R.jolts.length;$("bill").textContent=rs(tot);$("dist").textContent=(R.dist/1000).toFixed(1)+" km";$("spd").textContent=Math.round((speedMs||0)*3.6)+" km/h"}
+function addJolt(mag,lvl,fake){
+var p=lastPos;R.jolts.push({t:Date.now(),lvl:lvl,mag:+mag.toFixed(1),lat:p?p.lat:null,lon:p?p.lon:null,test:!!fake});
+paint();var c=$("live");c.classList.remove("flash");void c.offsetWidth;c.classList.add("flash");
+if(navigator.vibrate)try{navigator.vibrate(60)}catch(e){}}
+function onMotion(e){
+if(!R)return;var a=e.accelerationIncludingGravity;if(!a||a.x==null)return;
+if(g.n===0){g={x:a.x,y:a.y,z:a.z,n:1};return}
+g.x=.92*g.x+.08*a.x;g.y=.92*g.y+.08*a.y;g.z=.92*g.z+.08*a.z;g.n++;
+var m=Math.sqrt(Math.pow(a.x-g.x,2)+Math.pow(a.y-g.y,2)+Math.pow(a.z-g.z,2));
+if(g.n<40)return;
+var now=Date.now();if(now-lastJ<700)return;
+if(speedMs!==null&&speedMs*3.6<S.minspd)return;
+var t=thr(),l=m>=t[3]?3:m>=t[2]?2:m>=t[1]?1:0;
+if(l){lastJ=now;addJolt(m,l,false)}}
+function hav(a,b,c,d){var r=6371000,x=(c-a)*Math.PI/180,y=(d-b)*Math.PI/180;var q=Math.sin(x/2)*Math.sin(x/2)+Math.cos(a*Math.PI/180)*Math.cos(c*Math.PI/180)*Math.sin(y/2)*Math.sin(y/2);return 2*r*Math.atan2(Math.sqrt(q),Math.sqrt(1-q))}
+function onPos(p){
+speedMs=p.coords.speed;if(speedMs==null&&lastPos){var dt=(p.timestamp-lastPos.t)/1000;if(dt>0)speedMs=hav(lastPos.lat,lastPos.lon,p.coords.latitude,p.coords.longitude)/dt}
+if(p.coords.accuracy>60)return;
+var n={lat:p.coords.latitude,lon:p.coords.longitude,t:p.timestamp};
+if(lastPos){var d=hav(lastPos.lat,lastPos.lon,n.lat,n.lon);if(d>3&&d<500)R.dist+=d}
+lastPos=n;paint();setStat("GPS locked. Recording.")}
+async function start(){
+if(R)return;$("result").innerHTML="";
+if(window.DeviceMotionEvent&&typeof DeviceMotionEvent.requestPermission==="function"){
+try{var r=await DeviceMotionEvent.requestPermission();if(r!=="granted"){setStat("Motion access was denied. Allow it in browser settings and retry.");return}}catch(e){setStat("Could not get motion access: "+e.message);return}}
+R={start:Date.now(),dist:0,jolts:[]};g={x:0,y:0,z:0,n:0};lastJ=0;speedMs=null;lastPos=null;
+window.addEventListener("devicemotion",onMotion);
+if(navigator.geolocation){watchId=navigator.geolocation.watchPosition(onPos,function(e){setStat("GPS problem: "+e.message+". Jolts will have no location.")},{enableHighAccuracy:true,maximumAge:1000,timeout:20000});setStat("Waiting for GPS…")}
+else setStat("This browser has no GPS. Jolts will have no location.");
+try{if(navigator.wakeLock)wl=await navigator.wakeLock.request("screen")}catch(e){}
+timer=setInterval(tick,1000);paint();$("go").textContent="End ride";$("go").classList.add("stop")}
+function stop(){
+window.removeEventListener("devicemotion",onMotion);
+if(watchId!=null)navigator.geolocation.clearWatch(watchId);watchId=null;
+clearInterval(timer);try{if(wl)wl.release()}catch(e){}wl=null;
+var r=R;R=null;r.end=Date.now();
+$("go").textContent="Start ride";$("go").classList.remove("stop");setStat("Ride saved.");
+$("jc").textContent="0";$("bill").textContent="Rs 0";$("dist").textContent="0.0 km";$("spd").textContent="0 km/h";$("tm").textContent="00:00";
+r.id=r.start;r.rates=[0,S.r1,S.r2,S.r3];r.total=r.jolts.reduce(function(a,j){return a+r.rates[j.lvl]},0);
+if(r.jolts.length||r.dist>200){H.unshift(r);save()}
+showChallan(r,$("result"))}
+$("go").addEventListener("click",function(){R?stop():start()});
+$("sim").addEventListener("click",function(){if(!R){setStat("Start a ride first, then add a test jolt.");return}var l=1+Math.floor(Math.random()*3);addJolt(thr()[l]+1,l,true)});
+
+/* report */
+function fdate(t){return new Date(t).toLocaleString("en-PK",{dateStyle:"medium",timeStyle:"short"})}
+function report(r,max){
+var dur=Math.round((r.end-r.start)/60000);
+var L=["DEAR HUKUMAT: Road damage report","Rider: "+(S.name||"Citizen"),"Date: "+fdate(r.start),"Distance: "+(r.dist/1000).toFixed(1)+" km in "+dur+" min","Jolts recorded: "+r.jolts.length,"Total damage bill: "+rs(r.total),"","Locations:"];
+var js=r.jolts.slice(0,max||1e4);
+js.forEach(function(j,i){L.push((i+1)+". "+new Date(j.t).toLocaleTimeString("en-PK")+" "+SEV[j.lvl]+" ("+j.mag+" m/s2) "+(j.lat?"https://maps.google.com/?q="+j.lat.toFixed(5)+","+j.lon.toFixed(5):"no GPS")+(j.test?" [test]":""))});
+if(max&&r.jolts.length>max)L.push("…and "+(r.jolts.length-max)+" more.");
+L.push("","Measured with phone accelerometer and GPS. Figures are estimates. I request repair of these roads.");
+return L.join("\n")}
+function showChallan(r,el){
+var rows=[1,2,3].map(function(l){var c=r.jolts.filter(function(j){return j.lvl===l}).length;return '<div class="row"><span><span class="sev s'+l+'">'+SEV[l]+'</span> × '+c+'</span><b>'+rs(c*r.rates[l])+'</b></div>'}).join("");
+el.innerHTML='<div class="challan"><span class="stamp">UNPAID</span><h2>Road damage challan</h2><div class="sub">'+esc(S.name||"Citizen")+' · '+fdate(r.start)+'</div><div class="row" style="margin-top:10px"><span>Distance</span><b>'+(r.dist/1000).toFixed(1)+' km</b></div>'+rows+'<div class="row"><span>Total payable by Hukumat</span></div><div class="total">'+rs(r.total)+'</div>'+
+'<div class="btns"><button class="sec" data-a="mail">Email</button><button class="sec" data-a="share">Share</button><button class="sec" data-a="copy">Copy report</button></div><p class="status" data-m></p></div>';
+el.querySelector(".btns").addEventListener("click",function(e){var a=e.target.dataset.a;if(!a)return;var m=el.querySelector("[data-m]");
+if(a==="mail"){var to=(S.to||"").replace(/\s/g,"");if(!to){m.textContent="Add the recipient email in Settings first.";return}
+location.href="mailto:"+to+"?subject="+encodeURIComponent("Road damage report: "+fdate(r.start))+"&body="+encodeURIComponent(report(r,12));m.textContent="Opening your email app. Long reports are shortened there; use Copy for the full list."}
+if(a==="share"){if(navigator.share){navigator.share({title:"Dear Hukumat report",text:report(r)}).catch(function(){})}else m.textContent="Sharing is not supported here. Use Copy report."}
+if(a==="copy"){var t=report(r);if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(function(){m.textContent="Report copied."},function(){m.textContent="Copy was blocked by the browser."})}else m.textContent="Copy is not available in this browser."}})}
+
+/* history */
+function renderHist(){var el=$("histList");
+if(!H.length){el.innerHTML='<div class="card">No rides yet. Your first ride will show up here with its bill.</div>';return}
+var all=H.reduce(function(a,r){return a+r.total},0);
+el.innerHTML='<div class="card"><div class="lbl sub">Lifetime bill sent to Hukumat</div><div class="total">'+rs(all)+'</div><div class="sub">'+H.length+' rides · '+H.reduce(function(a,r){return a+r.jolts.length},0)+' jolts</div></div>'+
+H.map(function(r,i){return '<div class="card"><b>'+fdate(r.start)+'</b><div class="row"><span>'+(r.dist/1000).toFixed(1)+' km · '+r.jolts.length+' jolts</span><b>'+rs(r.total)+'</b></div><div class="btns"><button class="sec" data-i="'+i+'">Open report</button></div></div>'}).join("")+'<div id="hres"></div>';
+el.querySelectorAll("button[data-i]").forEach(function(b){b.addEventListener("click",function(){showChallan(H[+b.dataset.i],$("hres"));$("hres").scrollIntoView({behavior:"smooth"})})})}
+
+load();fillSet();
+if(!window.DeviceMotionEvent)setStat("This browser does not report motion. Open the link in Chrome or Safari on your phone.");
+})();
+</script>
+</body>
+</html>
